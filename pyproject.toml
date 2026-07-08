@@ -1,0 +1,17 @@
+[project]
+name = "pipeline-roadview-library"
+version = "0.1.0"
+description = "Reusable core library extracted from PipelineRoadviewViewer."
+requires-python = ">=3.11"
+dependencies = [
+  "charset_normalizer",
+  "ezdxf",
+  "geopandas",
+  "pyproj",
+  "requests",
+  "shapely",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
