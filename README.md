@@ -88,3 +88,27 @@ python -m pytest -q
 ## 배경
 
 원본 GUI 프로그램은 PyQt, Kakao Map/Roadview WebView, SHP/DXF 로딩, Kakao API 호출, 설정 저장 로직이 하나의 대형 파일에 섞여 있었습니다. 이 저장소는 그중 관로 로드뷰 분석에 재사용할 수 있는 코어만 분리한 첫 번째 라이브러리 버전입니다.
+
+## OpenAI Build Week 제출 메모
+
+PipeView AI는 OpenAI Build Week의 Work & Productivity 카테고리에 맞춰 제출한 관로 현장 점검 보조 프로젝트입니다. 목표는 설계 도면이나 GIS 파일의 관로 중심선을 읽어 점검 후보 지점으로 변환하고, 좌표/주소/Roadview 컨텍스트를 빠르게 확인할 수 있게 하는 것입니다.
+
+Codex와 GPT-5.6은 다음 작업에 사용했습니다.
+
+- 기존 대형 Windows GUI 프로토타입에서 재사용 가능한 Python 코어 경계를 찾고 분리했습니다.
+- SHP/DXF 로더, 좌표 변환, 길이/중간점 계산, Kakao Local API 래퍼, Kakao Roadview HTML payload 생성을 독립 모듈로 정리했습니다.
+- 공개 저장소에 올려도 되는 파일과 제외해야 하는 Kakao 키/로컬 로그/빌드 산출물을 구분했습니다.
+- 테스트 가능한 최소 라이브러리 형태로 패키징하고 `pytest` 기반 기본 검증을 추가했습니다.
+
+심사자는 아래 순서로 동작을 확인할 수 있습니다.
+
+```powershell
+git clone https://github.com/kdhchgo-bit/pipeline_roadview.git
+cd pipeline_roadview
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -e .
+python -m pytest -q
+```
+
+Kakao reverse geocoding과 Roadview HTML 생성을 실제 지도 서비스에 연결하려면 개인 Kakao REST API 키와 JavaScript 키가 필요합니다. 공개 저장소에는 실제 키를 포함하지 않으며, `config.example.json`을 안전한 설정 템플릿으로 사용합니다.
